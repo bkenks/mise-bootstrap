@@ -1,0 +1,4 @@
+[bootstrap.remote.hosts.boop]
+host = "000-0jw.lan.ktbinternal.com"
+user = "rootish"
+port = 22

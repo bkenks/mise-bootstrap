@@ -1,0 +1,47 @@
+# [vars]
+# dir_mise_conf = "~/.config/mise"
+
+[bootstrap.remote]
+install_mise = true
+
+[bootstrap.mise_shell_activate]
+bash = true
+
+[bootstrap.files."/etc/sudoers.d/90-admin-user"]
+template = true
+owner    = "root"
+group    = "root"
+mode     = "0440"
+content  = """
+{{ bootstrap.host.user }} ALL=(ALL) NOPASSWD: ALL
+"""
+
+[bootstrap.users.rootish]
+group  = "rootish"
+groups = ["sudo"]
+shell  = "/bin/bash"
+
+# [bootstrap.files."~/.config/mise/conf.d/bootstrap-managed.toml"]
+# content = """
+# include = [
+#   "git::https://github.com/bkenks/get.git//mise/base.toml?ref=v0.1.1"
+# ]
+# """
+
+# [bootstrap.repeat.mise_dirs]
+# for_each = ["conf.d", "tasks"]
+
+# [bootstrap.repeat.mise_dirs.directories."{{vars.dir_mise_conf}}/{{repeat.item}}"]
+
+# [bootstrap.remote.hooks]
+# pre-run = "gh variable set MACOS_SELF_HOSTED --body false"
+
+# [bootstrap.remote.hooks.post-run]
+# description = "Send macOS jobs back to the self-hosted runners"
+# run = '''
+# if [ "$MISE_BOOTSTRAP_REMOTE_OUTCOME" = success ]; then
+#   gh variable set MACOS_SELF_HOSTED --body true
+# else
+#   echo "left MACOS_SELF_HOSTED off: $MISE_BOOTSTRAP_REMOTE_FAILED_HOSTS failed" >&2
+# fi
+# '''
